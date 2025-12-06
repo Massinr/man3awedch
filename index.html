@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Alae ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: float-particle linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: move-orb 25s ease-in-out infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes move-orb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(80px, 100px) scale(1.1); }
+            50% { transform: translate(-50px, 150px) scale(0.9); }
+            75% { transform: translate(100px, -80px) scale(1.05); }
+        }
+
+        /* Intro Animation */
+        .intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeOut 1s ease-in-out 4s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                pointer-events: none;
+            }
+        }
+
+        .intro-text {
+            font-size: 4em;
+            font-weight: 300;
+            color: transparent;
+            background: linear-gradient(135deg, #ff0000, #ffd700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: textGlow 2s ease-in-out;
+            letter-spacing: 4px;
+        }
+
+        @keyframes textGlow {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .intro-subtitle {
+            font-size: 1.5em;
+            color: #ffd700;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeInSubtitle 1s ease-in-out 1.5s forwards;
+        }
+
+        @keyframes fadeInSubtitle {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .container {
+            max-width: 650px;
+            width: 90%;
+            padding: 50px 40px;
+            background: rgba(15, 15, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 
+                        0 0 80px rgba(255, 215, 0, 0.1);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            animation: fadeInContainer 1.5s ease-out 4.5s forwards;
+            margin: 20px;
+        }
+
+        @keyframes fadeInContainer {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .heart-icon {
+            font-size: 70px;
+            animation: gentleHeartbeat 3s ease-in-out infinite;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px rgba(255, 0, 0, 0.4));
+        }
+
+        @keyframes gentleHeartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.08); }
+            30% { transform: scale(1); }
+        }
+
+        h1 {
+            background: linear-gradient(135deg, #ff0000, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5em;
+            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .dear-name {
+            color: #ffd700;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .apology-text {
+            color: #e0e0e0;
+            font-size: 1.2em;
+            line-height: 1.9;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .indomie-confession {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.15), rgba(139, 0, 0, 0.15));
+            color: #ffd700;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 35px 0;
+            font-size: 1.15em;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 8px 25px rgba(255, 0, 0, 0.2);
+            line-height: 1.8;
+        }
+
+        .indomie-confession strong {
+            color: #ffffff;
+        }
+
+        .promise {
+            background: rgba(255, 215, 0, 0.08);
+            border-left: 3px solid #ffd700;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: left;
+            color: #e0e0e0;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.1);
+            line-height: 2;
+        }
+
+        .promise strong {
+            color: #ffd700;
+            font-size: 1.15em;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .button {
+            background: linear-gradient(135deg, #8b0000, #ff0000);
+            color: #ffd700;
+            border: 1px solid #ffd700;
+            padding: 16px 45px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 0, 0, 0.5);
+            background: linear-gradient(135deg, #ff0000, #8b0000);
+        }
+
+        .decorative-hearts {
+            position: absolute;
+            font-size: 25px;
+            animation: float-hearts 5s ease-in-out infinite;
+            opacity: 0.4;
+        }
+
+        .heart1 { top: 30px; left: 30px; animation-delay: 0s; }
+        .heart2 { top: 50px; right: 40px; animation-delay: 1s; }
+        .heart3 { bottom: 50px; left: 40px; animation-delay: 2s; }
+        .heart4 { bottom: 70px; right: 30px; animation-delay: 1.5s; }
+
+        @keyframes float-hearts {
+            0%, 100% { transform: translateY(0px); opacity: 0.4; }
+            50% { transform: translateY(-12px); opacity: 0.6; }
+        }
+
+        #message {
+            display: none;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.2));
+            color: #ffd700;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            margin-top: 30px;
+            font-weight: 500;
+            font-size: 1.1em;
+            animation: slideDown 0.6s ease;
+            line-height: 1.8;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .intro-text {
+                font-size: 2.5em;
+                letter-spacing: 2px;
+            }
+
+            .intro-subtitle {
+                font-size: 1.2em;
+            }
+
+            .container {
+                padding: 40px 25px;
+                margin: 15px;
+                border-radius: 20px;
+            }
+
+            .heart-icon {
+                font-size: 60px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .dear-name {
+                font-size: 1.5em;
+                letter-spacing: 2px;
+            }
+
+            .apology-text {
+                font-size: 1.1em;
+                line-height: 1.7;
+            }
+
+            .indomie-confession {
+                padding: 25px 20px;
+                font-size: 1.05em;
+            }
+
+            .promise {
+                padding: 20px;
+                font-size: 0.95em;
+            }
+
+            .button {
+                padding: 14px 35px;
+                font-size: 1em;
+            }
+
+            .decorative-hearts {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .intro-text {
+                font-size: 2em;
+                letter-spacing: 1px;
+            }
+
+            .intro-subtitle {
+                font-size: 1em;
+            }
+
+            .container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+
+            .heart-icon {
+                font-size: 50px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .dear-name {
+                font-size: 1.3em;
+                margin-bottom: 25px;
+            }
+
+            .apology-text {
+                font-size: 1em;
+                margin-bottom: 25px;
+            }
+
+            .indomie-confession {
+                padding: 20px 15px;
+                font-size: 1em;
+                margin: 25px 0;
+            }
+
+            .promise {
+                padding: 18px;
+                font-size: 0.9em;
+                line-height: 1.8;
+            }
+
+            .button {
+                padding: 12px 30px;
+                font-size: 0.95em;
+                width: 100%;
+            }
+
+            #message {
+                padding: 20px;
+                font-size: 1em;
+            }
+
+            .decorative-hearts {
+                font-size: 18px;
+            }
+
+            .heart1 { top: 20px; left: 15px; }
+            .heart2 { top: 30px; right: 20px; }
+            .heart3 { bottom: 30px; left: 20px; }
+            .heart4 { bottom: 50px; right: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Intro Screen -->
+    <div class="intro-screen">
+        <div class="intro-text">For Alae</div>
+        <div class="intro-subtitle">With all my love ❤️</div>
+    </div>
+
+    <div class="background-animation">
+        <!-- Subtle glowing orbs -->
+        <div class="glow-orb" style="width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,0,0,0.3), transparent); top: 10%; left: 10%;"></div>
+        <div class="glow-orb" style="width: 350px; height: 350px; background: radial-gradient(circle, rgba(255,215,0,0.2), transparent); top: 50%; right: 10%; animation-delay: -12s;"></div>
+        <div class="glow-orb" style="width: 250px; height: 250px; background: radial-gradient(circle, rgba(255,0,0,0.25), transparent); bottom: 10%; left: 30%; animation-delay: -6s;"></div>
+    </div>
+
+    <div class="container">
+        <div class="decorative-hearts heart1">❤️</div>
+        <div class="decorative-hearts heart2">✨</div>
+        <div class="decorative-hearts heart3">💖</div>
+        <div class="decorative-hearts heart4">🌹</div>
+
+        <div class="heart-icon">💝</div>
+        
+        <h1>I'm So Sorry</h1>
+        
+        <div class="dear-name">My Dearest Alae</div>
+        
+        <p class="apology-text">
+            I know I messed up, and I'm truly, deeply sorry. You mean everything to me, 
+            and seeing you upset breaks my heart. I never want to do anything that hurts you.
+        </p>
+
+        <div class="indomie-confession">
+            <strong>I need to confess something:</strong><br><br>
+            I'm so sorry for eating Indomie when I promised I wouldn't. I know how much it means to you that I take care of myself properly, and I let you down. 
+            <br><br>
+            <strong>I promise from the bottom of my heart — I will never do it again. 🍜❌</strong>
+        </div>
+
+        <div class="promise">
+            <strong>My Promise to You:</strong>
+            ✨ I'll stick to healthy eating and respect your wishes<br>
+            ✨ I'll always be honest with you about everything<br>
+            ✨ I'll make it up to you in every way I can<br>
+            ✨ I'll love and cherish you more with each passing day
+        </div>
+
+        <p class="apology-text">
+            You deserve someone who listens to you and respects what matters to you. 
+            I promise to be that person. Please forgive me, Alae. I love you more than anything in this world.
+        </p>
+
+
+        <div id="message"></div>
+    </div>
+
+    <script>
+        // Create subtle floating particles
+        function createParticles() {
+            const container = document.querySelector('.background-animation');
+            const colors = ['rgba(255, 0, 0, 0.3)', 'rgba(255, 215, 0, 0.3)'];
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 5 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.animationDuration = (Math.random() * 15 + 15) + 's';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        function showForgiveness() {
+            const msg = document.getElementById('message');
+            msg.style.display = 'block';
+            msg.innerHTML = '💕 Thank you for forgiving me, Alae. You mean the world to me. I promise to be better and to always make you proud. I love you so much. 💕';
+        }
+    </script>
+</body>
+</html>
